@@ -30,6 +30,12 @@ For example, the following two requests are equivalente -- the first uses JSON e
     }
     prompt-> 
 
+## Notes
+
+### Views
+
+Views are supported on version 1.5.25 and later.
+
 ## Security
 
 ## Errors
@@ -97,18 +103,21 @@ The examples below use the _json-formatter_ utility to improve the readability o
     prompt-> curl -s -H 'Content-type: application/json' -H 'X-Auth-Token: YqTG4j4pdup2GSeXswx9' -X POST -d '{"domain": {"name": "example_from_template.globoi.com", "zone_template_name": "Example Template"}}' http://globodns.globoi.com:3000/domains.json | json-formatter
     { 
       "domain": {
-        "account": null,
-        "created_at": "2012-04-05T04:53:04Z",
         "id": 7,
-        "last_check": null,
-        "master": null,
+        "user_id": null,
         "name": "example_from_template.globoi.com",
-        "notes": null,
+        "master": null,
+        "last_check": null,
         "notified_serial": null,
+        "account": null,
         "ttl": 86400,
-        "type": "MASTER",
+        "notes": null,
+        "created_at": "2012-04-05T04:53:04Z",
         "updated_at": "2012-04-05T04:53:04Z",
-        "user_id": null
+        "authority_type": "M",
+        "addressing_type": "N",
+        "view_id": 4,
+        "sibling_id": null
       }
     }
 
@@ -143,30 +152,34 @@ The examples below use the _json-formatter_ utility to improve the readability o
 **Returns**: a JSON object with the Domain's attributes  
 **Example**:  
 
-    prompt-> curl -s -H 'X-Auth-Token: YqTG4j4pdup2GSeXswx9' -X GET http://globodns.globoi.com:3000/domains/4.json | json-formatter
-    {
-      "domain": {
-        "account": null,
-        "created_at": "2012-04-04T21:50:26Z",
-        "id": 4,
-        "last_check": null,
-        "master": null,
-        "name": "example.globoi.com",
-        "notes": "Sample domain",
-        "notified_serial": null,
-        "ttl": 86400,
-        "type": "MASTER",
-        "updated_at": "2012-04-04T21:50:26Z",
-        "user_id": null
+    prompt-> curl -s -H 'X-Auth-Token: YqTG4j4pdup2GSeXswx9' -X GET http://globodns.globoi.com:3000/domains/1.json | json-formatter
+     {
+        "domain": {
+          "id": 1,
+          "user_id": null,
+          "name": "domain.org",
+          "master": null,
+          "last_check": null,
+          "notified_serial": null,
+          "account": null,
+          "ttl": "86401",
+          "notes": null,
+          "created_at": "2017-03-14T15:06:50.000-03:00",
+          "updated_at": "2017-03-14T15:06:50.000-03:00",
+          "authority_type": "M",
+          "addressing_type": "N",
+          "view_id": 1,
+          "sibling_id": null
+        }
       }
-    }
     prompt->
 
 ## /domains/index
 **Description**: lists the Domains in the database  
 **URL**: http://\<hostname\>/\<optional-app-path\>/domains.json  
 **Method**: GET  
-**Parameters**: _per_page_, _page_, and _query_ (all optional):  
+**Parameters**: _view_, _per_page_, _page_, and _query_ (all optional):  
+&nbsp;&nbsp;&nbsp;&nbsp;**view**: the name of view that the domains belong, use 'all' to search in all views (default: default view)  
 &nbsp;&nbsp;&nbsp;&nbsp;**per_page**: the number of items to return on each "page" (default: 25)  
 &nbsp;&nbsp;&nbsp;&nbsp;**page**: the index of the "page" requested (default: 1)  
 &nbsp;&nbsp;&nbsp;&nbsp;**query**: a string with search terms that will be matched against the domains' "name" attribute. The special character "\*" may be used as a wildcard.
@@ -178,85 +191,100 @@ The examples below use the _json-formatter_ utility to improve the readability o
     [
       {
         "domain": {
-          "account": null,
-          "created_at": "2012-04-03T07:03:47Z",
           "id": 1,
-          "last_check": null,
+          "user_id": null,
+          "name": "domain.org",
           "master": null,
-          "name": "example.com",
-          "notes": null,
+          "last_check": null,
           "notified_serial": null,
-          "ttl": 84600,
-          "type": "MASTER",
-          "updated_at": "2012-04-03T07:03:47Z",
-          "user_id": null
+          "account": null,
+          "ttl": "86401",
+          "notes": null,
+          "created_at": "2017-03-14T15:06:50.000-03:00",
+          "updated_at": "2017-03-14T15:06:50.000-03:00",
+          "authority_type": "M",
+          "addressing_type": "N",
+          "view_id": 1,
+          "sibling_id": null
         }
       },
       {
         "domain": {
-          "account": null,
-          "created_at": "2012-04-04T21:50:26Z",
-          "id": 4,
-          "last_check": null,
+          "id": 2,
+          "user_id": null,
+          "name": "domain.com",
           "master": null,
-          "name": "example.globoi.com",
-          "notes": "Sample domain",
+          "last_check": null,
           "notified_serial": null,
-          "ttl": 86400,
-          "type": "MASTER",
-          "updated_at": "2012-04-04T21:50:26Z",
-          "user_id": null
+          "account": null,
+          "ttl": "86401",
+          "notes": null,
+          "created_at": "2017-03-14T15:06:50.000-03:00",
+          "updated_at": "2017-03-14T15:06:50.000-03:00",
+          "authority_type": "M",
+          "addressing_type": "N",
+          "view_id": 1,
+          "sibling_id": null
         }
       },
       {
         "domain": {
-          "account": null,
-          "created_at": "2012-04-05T04:53:04Z",
-          "id": 7,
-          "last_check": null,
+          "id": 3,
+          "user_id": null,
+          "name": "globoi.com",
           "master": null,
-          "name": "example_from_template.globoi.com",
-          "notes": null,
+          "last_check": null,
           "notified_serial": null,
-          "ttl": 86400,
-          "type": "MASTER",
-          "updated_at": "2012-04-05T04:53:04Z",
-          "user_id": null
+          "account": null,
+          "ttl": "86401",
+          "notes": null,
+          "created_at": "2017-03-14T15:06:50.000-03:00",
+          "updated_at": "2017-03-14T15:06:50.000-03:00",
+          "authority_type": "M",
+          "addressing_type": "N",
+          "view_id": 1,
+          "sibling_id": null
         }
       }
     ]
     prompt-> curl -s -H 'X-Auth-Token: YqTG4j4pdup2GSeXswx9' -X GET -G -d per_page=2 http://globodns.globoi.com:3000/domains.json | json-formatter
     [
-      {
+        {
         "domain": {
-          "account": null,
-          "created_at": "2012-04-03T07:03:47Z",
           "id": 1,
-          "last_check": null,
+          "user_id": null,
+          "name": "domain.org",
           "master": null,
-          "name": "example.com",
-          "notes": null,
+          "last_check": null,
           "notified_serial": null,
-          "ttl": 84600,
-          "type": "MASTER",
-          "updated_at": "2012-04-03T07:03:47Z",
-          "user_id": null
+          "account": null,
+          "ttl": "86401",
+          "notes": null,
+          "created_at": "2017-03-14T15:06:50.000-03:00",
+          "updated_at": "2017-03-14T15:06:50.000-03:00",
+          "authority_type": "M",
+          "addressing_type": "N",
+          "view_id": 1,
+          "sibling_id": null
         }
       },
       {
         "domain": {
-          "account": null,
-          "created_at": "2012-04-04T21:50:26Z",
-          "id": 4,
-          "last_check": null,
+          "id": 2,
+          "user_id": null,
+          "name": "domain.com",
           "master": null,
-          "name": "example.globoi.com",
-          "notes": "Sample domain",
+          "last_check": null,
           "notified_serial": null,
-          "ttl": 86400,
-          "type": "MASTER",
-          "updated_at": "2012-04-04T21:50:26Z",
-          "user_id": null
+          "account": null,
+          "ttl": "86401",
+          "notes": null,
+          "created_at": "2017-03-14T15:06:50.000-03:00",
+          "updated_at": "2017-03-14T15:06:50.000-03:00",
+          "authority_type": "M",
+          "addressing_type": "N",
+          "view_id": 1,
+          "sibling_id": null
         }
       }
     ]
@@ -264,18 +292,21 @@ The examples below use the _json-formatter_ utility to improve the readability o
     [
       {
         "domain": {
-          "account": null,
-          "created_at": "2012-04-05T04:53:04Z",
-          "id": 7,
-          "last_check": null,
+          "id": 3,
+          "user_id": null,
+          "name": "globoi.com",
           "master": null,
-          "name": "example_from_template.globoi.com",
-          "notes": null,
+          "last_check": null,
           "notified_serial": null,
-          "ttl": 86400,
-          "type": "MASTER",
-          "updated_at": "2012-04-05T04:53:04Z",
-          "user_id": null
+          "account": null,
+          "ttl": "86401",
+          "notes": null,
+          "created_at": "2017-03-14T15:06:50.000-03:00",
+          "updated_at": "2017-03-14T15:06:50.000-03:00",
+          "authority_type": "M",
+          "addressing_type": "N",
+          "view_id": 1,
+          "sibling_id": null
         }
       }
     ]
@@ -283,38 +314,120 @@ The examples below use the _json-formatter_ utility to improve the readability o
     [
       {
         "domain": {
-          "account": null,
-          "created_at": "2012-04-04T21:50:26Z",
-          "id": 4,
-          "last_check": null,
+          "id": 3,
+          "user_id": null,
+          "name": "globoi.com",
           "master": null,
-          "name": "example.globoi.com",
-          "notes": "Sample domain",
+          "last_check": null,
           "notified_serial": null,
-          "ttl": 86400,
-          "type": "MASTER",
-          "updated_at": "2012-04-04T21:50:26Z",
-          "user_id": null
+          "account": null,
+          "ttl": "86401",
+          "notes": null,
+          "created_at": "2017-03-14T15:06:50.000-03:00",
+          "updated_at": "2017-03-14T15:06:50.000-03:00",
+          "authority_type": "M",
+          "addressing_type": "N",
+          "view_id": 1,
+          "sibling_id": null
         }
       },
       {
         "domain": {
-          "account": null,
-          "created_at": "2012-04-05T04:53:04Z",
-          "id": 7,
-          "last_check": null,
+          "id": 4,
+          "user_id": null,
+          "name": "zone-globoi.com",
           "master": null,
-          "name": "example_from_template.globoi.com",
-          "notes": null,
+          "last_check": null,
           "notified_serial": null,
-          "ttl": 86400,
-          "type": "MASTER",
-          "updated_at": "2012-04-05T04:53:04Z",
-          "user_id": null
+          "account": null,
+          "ttl": "86401",
+          "notes": null,
+          "created_at": "2017-03-14T15:06:50.000-03:00",
+          "updated_at": "2017-03-14T15:06:50.000-03:00",
+          "authority_type": "M",
+          "addressing_type": "N",
+          "view_id": 2,
+          "sibling_id": null
         }
       }
     ]
-    prompt-> 
+    prompt-> curl -s -H 'X-Auth-Token: YqTG4j4pdup2GSeXswx9' -X GET -G -d view=all http://globodns.globoi.com:3000/domains.json | json-formatter
+    {
+        "domain": {
+          "id": 1,
+          "user_id": null,
+          "name": "domain.org",
+          "master": null,
+          "last_check": null,
+          "notified_serial": null,
+          "account": null,
+          "ttl": "86401",
+          "notes": null,
+          "created_at": "2017-03-14T15:06:50.000-03:00",
+          "updated_at": "2017-03-14T15:06:50.000-03:00",
+          "authority_type": "M",
+          "addressing_type": "N",
+          "view_id": 1,
+          "sibling_id": null
+        }
+      },
+      {
+        "domain": {
+          "id": 2,
+          "user_id": null,
+          "name": "domain.com",
+          "master": null,
+          "last_check": null,
+          "notified_serial": null,
+          "account": null,
+          "ttl": "86401",
+          "notes": null,
+          "created_at": "2017-03-14T15:06:50.000-03:00",
+          "updated_at": "2017-03-14T15:06:50.000-03:00",
+          "authority_type": "M",
+          "addressing_type": "N",
+          "view_id": 1,
+          "sibling_id": null
+        }
+      },
+      {
+        "domain": {
+          "id": 3,
+          "user_id": null,
+          "name": "globoi.com",
+          "master": null,
+          "last_check": null,
+          "notified_serial": null,
+          "account": null,
+          "ttl": "86401",
+          "notes": null,
+          "created_at": "2017-03-14T15:06:50.000-03:00",
+          "updated_at": "2017-03-14T15:06:50.000-03:00",
+          "authority_type": "M",
+          "addressing_type": "N",
+          "view_id": 1,
+          "sibling_id": null
+        }
+      },
+      {
+        "domain": {
+          "id": 4,
+          "user_id": null,
+          "name": "zone-globoi.com",
+          "master": null,
+          "last_check": null,
+          "notified_serial": null,
+          "account": null,
+          "ttl": "86401",
+          "notes": null,
+          "created_at": "2017-03-14T15:06:50.000-03:00",
+          "updated_at": "2017-03-14T15:06:50.000-03:00",
+          "authority_type": "M",
+          "addressing_type": "N",
+          "view_id": 2,
+          "sibling_id": null
+        }
+      }
 
 
 # Records
@@ -580,7 +693,7 @@ The examples below use the _json-formatter_ utility to improve the readability o
           "ttl": 86400,
           "updated_at": "2012-04-03T07:07:32Z"
         }
-      },
+      },1
       {
         "mx": {
           "change_date": 1333602607,
@@ -597,6 +710,147 @@ The examples below use the _json-formatter_ utility to improve the readability o
 	]
 	prompt->
 
+# Views
+
+## /views/create
+**Description**: creates a new view 
+**URL**: http://\<hostname\>/\<optional-app-path\>/views.json  
+**Method**: POST  
+**Parameters**: a JSON object under the "view" key, with the new view's attributes. For example: _{"name": "sample_view", "clients": "1.2.3.4/16", "destination":nil}_  
+**Returns**: a JSON object representing the created record  
+**Example**:  
+
+    prompt-> curl -s -H 'Content-type: application/json' -H 'X-Auth-Token: YqTG4j4pdup2GSeXswx9' -X POST -d '{"view": {"name": "sample_view", "clients": "10.2.0.0/16", "destination": "nil"}}' http://globodns.globoi.com:3000/viewss.json | json-formatter
+    {
+      "view": {
+        "id": 11,
+        "name": "sample_view",
+        "clients": "10.2.0.0/16",
+        "destinations": null,
+        "created_at": "2017-03-15T16:41:56.585-03:00",
+        "updated_at": "2017-03-15T16:41:56.585-03:00",
+        "key": "bWD0DAMp6cv1rB2OEBoiQg=="
+      }
+    }
+    prompt->
+
+## /views/update
+**Description**: updates a specified view  
+**URL**: http://\<hostname\>/\<optional-app-path\>/view/\<id\>.json  
+**Method**: PUT      
+**Parameters**: the view's _id_, encoded in the URL itself, plus a JSON encoded object under the key "view" with the new values for each attribute that should be updated  
+**Returns**: an empty string  
+**Example**:  
+
+    prompt-> curl -s -H 'Content-type: application/json' -H 'X-Auth-Token: YqTG4j4pdup2GSeXswx9' -X PUT -d '{"view": {"clients": "10.236.0.0/16}}' http://globodns.globoi.com:3000/views/11.json
+    prompt->
+
+
+## /views/delete
+**Description**: deletes a specified View  
+**URL**: http://\<hostname\>/\<optional-app-path\>/views/\<id\>.json  
+**Method**: DELETE    
+**Parameters**: the Views's _id_, encoded in the URL itself  
+**Returns**: an empty string  
+**Example**:  
+
+    prompt-> curl -s -H 'X-Auth-Token: YqTG4j4pdup2GSeXswx9' -X DELETE http://globodns.globoi.com:3000/views/11.json
+    prompt->
+    
+## /view/show
+**Description**: displays the attributes of a specified View  
+**URL**: http://\<hostname\>/\<optional-app-path\>/views/\<id\>.json  
+**Method**: GET  
+**Parameters**: the view's _id_, encoded in the URL itself  
+**Returns**: a JSON object with the View's attributes  
+**Example**:  
+
+    prompt-> curl -s -H 'X-Auth-Token: YqTG4j4pdup2GSeXswx9' -X GET http://globodns.globoi.com:3000/views/11.json | json-formatter
+    {
+      "view": {
+        "id": 11,
+        "name": "sample_view",
+        "clients": "10.236.0.0/16",
+        "destinations": null,
+        "created_at": "2017-03-15T18:18:06.000-03:00",
+        "updated_at": "2017-03-15T18:18:35.000-03:00",
+        "key": "EkpyhkEEVECgC2UaqPAmsg=="
+      }
+    }
+    prompt->
+    
+## /views/index
+**Description**: lists the View in the database  
+**URL**: http://\<hostname\>/\<optional-app-path\>/views.json  
+**Method**: GET  
+**Parameters**: _query_ (optional):  
+&nbsp;&nbsp;&nbsp;&nbsp;**query**: a string with search terms that will be matched against the views's "name" attribute. The special character "\*" may be used as a wildcard.
+**Returns**: a JSON array holding objects representing each View  
+**Example**:  
+
+    prompt-> curl -s -H 'X-Auth-Token: YqTG4j4pdup2GSeXswx9' -X GET http://globodns.globoi.com:3000/views.json | json-formatter
+    [
+      {
+        "view": {
+          "id": 4,
+          "name": "default",
+          "clients": "any;",
+          "destinations": null,
+          "created_at": "2017-02-14T10:45:46.000-02:00",
+          "updated_at": "2017-02-14T10:45:46.000-02:00",
+          "key": "t1PkRpF6KDgAEIQ7nYVbng=="
+        }
+      },
+      {
+        "view": {
+          "id": 7,
+          "name": "qa",
+          "clients": "10.2.0.0/16;",
+          "destinations": "",
+          "created_at": "2017-02-16T09:40:32.000-02:00",
+          "updated_at": "2017-02-23T10:38:12.000-03:00",
+          "key": "6rTKkRxSoq69mduRiEOtYQ=="
+        }
+      },
+      {
+        "view": {
+          "id": 8,
+          "name": "staging",
+          "clients": "10.236.0.0/16;",
+          "destinations": "",
+          "created_at": "2017-02-17T10:48:51.000-02:00",
+          "updated_at": "2017-02-23T10:38:18.000-03:00",
+          "key": "7Z74QeWkCzx18nfZinzswQ=="
+        }
+      },
+      {
+        "view": {
+          "id": 11,
+          "name": "sample_view",
+          "clients": "10.236.0.0/16",
+          "destinations": null,
+          "created_at": "2017-03-15T18:18:06.000-03:00",
+          "updated_at": "2017-03-15T18:21:35.000-03:00",
+          "key": "EkpyhkEEVECgC2UaqPAmsg=="
+        }
+      }
+    ]
+    
+    
+    prompt-> curl -s -H 'X-Auth-Token: YqTG4j4pdup2GSeXswx9' -X GET -G -d query=sample_view http://globodns.globoi.com:3000/views.json | json-formatter
+    [
+      {
+        "view": {
+          "id": 11,
+          "name": "sample_view",
+          "clients": "10.236.0.0/16",
+          "destinations": null,
+          "created_at": "2017-03-15T18:18:06.000-03:00",
+          "updated_at": "2017-03-15T18:21:35.000-03:00",
+          "key": "EkpyhkEEVECgC2UaqPAmsg=="
+        }
+      }
+    ]
 
 # BIND9 (exporting)
 
